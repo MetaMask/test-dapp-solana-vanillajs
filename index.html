@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <div class="brand">MetaMask</div>
+        <div class="header-actions">
+          <div id="user-info">
+            <p>Address: <span id="user-address"></span></p>
+            <p>Balance: <span id="user-balance">0</span> SOL</p>
+          </div>
+          <button id="show-wallets">Connect wallet</button>
+          <button id="rpc-config" title="Change RPC URL">RPC</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div id="app">
+        <div id="connect-hint">Connect your wallet to send SOL.</div>
+        <form id="send-sol-form">
+          <input id="recipient-address" type="text" placeholder="Recipient address" value="2RdjVSeXqT43VojecCYP8CjXpZQpsDWN6fqRXLES8wu9" required />
+          <input id="amount" type="number" placeholder="Amount in SOL" step="0.000001" min="0" value= "0.001" required />
+          <button type="submit">Send SOL</button>
+        </form>
+      </div>
+    </main>
+
+    <div id="wallet-modal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
+        <h3 id="wallet-modal-title" class="modal-title">Choose a wallet</h3>
+        <ul id="wallet-list"></ul>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
